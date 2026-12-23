@@ -1,0 +1,488 @@
+/* ================================================================
+   PALETTE (mode sombre) — change ces valeurs pour changer le thème
+   ================================================================ */
+:root {
+    --fond: #0b1020;
+    --fond-carte: #151b2e;
+    --texte: #e8eaf0;
+    --texte-doux: #9aa3b8;
+    --accent: #4a90d9;
+    --bordure: #252d44;
+}
+
+/* ===== Base de toute la page ===== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--texte);
+    background-color: var(--fond);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ===== En-tête (hero) ===== */
+.hero {
+    text-align: center;
+    padding: 140px 24px 120px 24px;
+    background: radial-gradient(circle at 50% 0%, #1a2444 0%, #0b1020 60%);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-contenu {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.hero .surtitre {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 16px 0;
+}
+
+.hero h1 {
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    margin: 0 0 24px 0;
+    background: linear-gradient(120deg, #e8eaf0 0%, #4a90d9 60%, #46c6d9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero .sous-titre {
+    font-size: 21px;
+    color: var(--texte-doux);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== Effet sonar dans le hero ===== */
+.sonar {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.sonar span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: onde 4s ease-out infinite;
+}
+
+.sonar span:nth-child(2) { animation-delay: 1.3s; }
+.sonar span:nth-child(3) { animation-delay: 2.6s; }
+
+@keyframes onde {
+    0%   { width: 0;     height: 0;     opacity: 0.6; }
+    100% { width: 900px; height: 900px; opacity: 0;   }
+}
+
+/* ===== Chiffres-clés ===== */
+.chiffres {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px 24px;
+}
+
+.chiffre {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.chiffre .nombre {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(120deg, #4a90d9, #46c6d9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.chiffre .etiquette {
+    font-size: 14px;
+    color: var(--texte-doux);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===== Sections de contenu (blocs) ===== */
+.bloc {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.bloc h2 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0 0 24px 0;
+}
+
+.bloc p {
+    font-size: 18px;
+    color: var(--texte-doux);
+    margin: 0 0 20px 0;
+}
+
+/* ===== Carte d'une espèce ===== */
+.carte-espece {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    margin: 24px 0;
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background-color: var(--fond-carte);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.carte-espece:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.carte-espece .spectro {
+    width: 280px;
+    border-radius: 8px;
+}
+
+.infos-espece h3 {
+    font-size: 22px;
+    margin: 0 0 4px 0;
+}
+
+.infos-espece .nom-latin {
+    font-style: italic;
+    color: var(--texte-doux);
+    margin: 0 0 12px 0;
+    font-size: 15px;
+}
+
+.infos-espece audio {
+    width: 280px;
+    max-width: 100%;
+}
+
+/* ===== Tableau d'architecture ===== */
+.archi {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 32px;
+    font-size: 15px;
+    background-color: var(--fond-carte);
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.archi th, .archi td {
+    padding: 16px 22px;
+    text-align: left;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.archi thead th {
+    background-color: #1c2440;
+    color: var(--texte);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.archi tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.archi tbody tr:hover {
+    background-color: #1a2138;
+}
+
+.archi tbody td {
+    color: var(--texte-doux);
+    line-height: 1.4;
+}
+
+.archi tbody td:first-child {
+    color: var(--texte);
+    font-weight: 600;
+}
+
+/* colonnes techniques (sortie, paramètres) en monospace */
+.archi td:nth-child(3), .archi td:nth-child(4),
+.archi th:nth-child(3), .archi th:nth-child(4) {
+    font-family: monospace;
+}
+
+/* on retire la bordure de la dernière ligne du corps */
+.archi tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.archi tfoot td {
+    padding: 18px 22px;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 16px;
+    background-color: #161d33;
+    border-top: 2px solid var(--bordure);
+}
+/* ===== Canvas (courbe et réseau) ===== */
+#courbe {
+    display: block;
+    max-width: 100%;
+    margin: 40px auto 0 auto;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+}
+
+#reseau {
+    display: block;
+    max-width: 100%;
+    margin: 40px auto 0 auto;
+    background-color: #0b1020;
+    border-radius: 12px;
+}
+
+/* ===== Repères d'entraînement (sous la courbe) ===== */
+.repere-ligne {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.repere {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.repere-nombre {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.repere-txt {
+    font-size: 13px;
+    color: var(--texte-doux);
+}
+
+/* ===== Listes (confusions et limites) ===== */
+.confusions, .limites {
+    list-style: none;
+    padding: 0;
+    margin-top: 24px;
+}
+
+.confusions li, .limites li {
+    background-color: var(--fond-carte);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    color: var(--texte-doux);
+    font-size: 17px;
+}
+
+.confusions li strong, .limites li strong {
+    color: var(--texte);
+}
+
+.confusions li em, .limites li em {
+    color: var(--texte);
+    font-style: italic;
+}
+
+/* ===== Galerie Grad-CAM ===== */
+.galerie-gradcam {
+    margin-top: 32px;
+}
+
+.gradcam {
+    margin: 0 0 32px 0;
+}
+
+.gradcam img {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--bordure);
+}
+
+.gradcam figcaption {
+    font-size: 15px;
+    color: var(--texte-doux);
+    margin-top: 10px;
+    text-align: center;
+}
+
+.gradcam figcaption strong {
+    color: var(--texte);
+}
+
+/* ===== Pied de page ===== */
+.pied {
+    text-align: center;
+    padding: 60px 24px 80px 24px;
+    border-top: 1px solid var(--bordure);
+    margin-top: 40px;
+}
+
+.pied-nom {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.pied-infos {
+    color: var(--texte-doux);
+    margin: 0 0 20px 0;
+    font-size: 15px;
+}
+
+.pied-liens {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.pied-liens a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.pied-liens a:hover {
+    color: #46c6d9;
+}
+
+.pied-mention {
+    color: var(--texte-doux);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* ===== Apparition au défilement (en cascade) ===== */
+.apparait > * {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.apparait.visible > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================================================================
+   RESPONSIVE — écrans étroits (téléphones)
+   ================================================================ */
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 80px 20px 60px 20px;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+        letter-spacing: -1px;
+    }
+
+    .hero .sous-titre {
+        font-size: 18px;
+    }
+
+    .bloc h2 {
+        font-size: 26px;
+    }
+
+    .bloc p {
+        font-size: 16px;
+    }
+
+    .carte-espece {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .carte-espece .spectro {
+        width: 100%;
+    }
+
+    .infos-espece audio {
+        width: 100%;
+    }
+}
+/* ===== Bloc des formules ===== */
+.formules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 48px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.formule {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.formule-math {
+    color: var(--texte);
+    font-size: 18px;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 20px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.formule-nom {
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.formule-txt {
+    font-size: 14px;
+    color: var(--texte-doux);
+    margin: 0;
+    line-height: 1.5;
+}
